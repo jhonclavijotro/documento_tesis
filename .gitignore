@@ -43,3 +43,6 @@ DOCUMENTOS/
 !INFORME_BARRIDO_CITAS.md
 !AUDITORIA_IMPLEMENTACION.md
 !figuras_conceptuales.py
+
+# Documentos internos de trabajo: no se versionan
+*.md
