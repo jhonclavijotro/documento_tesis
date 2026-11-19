@@ -288,10 +288,10 @@ No se requiere conversión de eje a bornes: el código desplegado adopta rendimi
 La capacidad firme a $60.0\text{ Hz}$ suma los recursos despachables, es decir, el grupo diésel y el BESS, con las constantes efectivas del código desplegado:
 
 \[
-P_{\text{firme}} = 10.0 + 3.0 = 13.000\ \text{kW}
+P_{\text{firme}} = 10.0 + 3.0 = 13\,000\ \text{kW}
 \]
 
-El aporte fotovoltaico no se cuenta en la capacidad firme porque depende de la irradiancia del instante y no está disponible por consigna. Con esas constantes el balance de la fase de sobrecarga no arroja déficit: hay déficit solo si el pico coincidente supera los $13.000\text{ kW}$, y el pico medido en este ensayo fue de $12.9929\text{ kW}$, de modo que la fase operó con un margen de $+0.007\text{ kW}$, es decir $7\text{ W}$ o $0.05$ por ciento. La Fase V opera, por tanto, al $99.95$ por ciento de la capacidad firme.
+El aporte fotovoltaico no se cuenta en la capacidad firme porque depende de la irradiancia del instante y no está disponible por consigna. Con esas constantes el balance de la fase de sobrecarga no arroja déficit: hay déficit solo si el pico coincidente supera los $13\,000\text{ kW}$, y el pico medido en este ensayo fue de $12.9929\text{ kW}$, de modo que la fase operó con un margen de $+0.007\text{ kW}$, es decir $7\text{ W}$ o $0.05$ por ciento. La Fase V opera, por tanto, al $99.95$ por ciento de la capacidad firme.
 
 Los picos coincidentes de los demás ensayos confirman la holgura: $11.5086\text{ kW}$ en ESC-HIL-008, con $+1.49\text{ kW}$ de margen, y $6.6752\text{ kW}$ en ESC-HIL-013 y ESC-HIL-014, con $+6.32\text{ kW}$.
 
@@ -356,7 +356,7 @@ La distinción importa porque separa dos dominios de validez. El reparto es un p
 
 El valor de $59.04\text{ Hz}$ cumple además la norma NTC 1340, cuya ventana de cumplimiento es de $\pm 2$ por ciento sobre $60.0\text{ Hz}$, es decir, $[58.8, 61.2]\text{ Hz}$. La transición hacia ese punto fue monótona, sin ciclos límite ni desconexión de cargas, y el relé de subfrecuencia, ajustado en $[57.0, 63.0]\text{ Hz}$, no llegó a actuar. La caída es, por tanto, el efecto de un desbalance transitorio de potencia declarado y no una falla del algoritmo.
 
-El contrafactual precisa el alcance de la conclusión. La capacidad firme no se agotó en la fase de sobrecarga: el pico coincidente quedó $7\text{ W}$ por debajo de los $13.000\text{ kW}$ disponibles y aun así la frecuencia descendió a $59.0414\text{ Hz}$. Lo que explica la excursión es la velocidad con que la rampa de demanda abre el desbalance frente a la velocidad con que los recursos suben su consigna, y no la ley de control, pues el reparto ya estaba resuelto y el error de frecuencia del consenso era nulo. Esa separación es la que permite recomendar el esquema para microrredes cuyo margen de capacidad es estrecho y, al mismo tiempo, identificar el margen operativo, y no la sintonización, como la acción correctiva cuando la excursión no resulta aceptable.
+El contrafactual precisa el alcance de la conclusión. La capacidad firme no se agotó en la fase de sobrecarga: el pico coincidente quedó $7\text{ W}$ por debajo de los $13\,000\text{ kW}$ disponibles y aun así la frecuencia descendió a $59.0414\text{ Hz}$. Lo que explica la excursión es la velocidad con que la rampa de demanda abre el desbalance frente a la velocidad con que los recursos suben su consigna, y no la ley de control, pues el reparto ya estaba resuelto y el error de frecuencia del consenso era nulo. Esa separación es la que permite recomendar el esquema para microrredes cuyo margen de capacidad es estrecho y, al mismo tiempo, identificar el margen operativo, y no la sintonización, como la acción correctiva cuando la excursión no resulta aceptable.
 
 \subsubsection{Validez, límites y amenazas a la validez}
 
@@ -395,7 +395,7 @@ La Tabla~\ref{tab:res_sintesis} cruza las seis dimensiones evaluadas con la evid
         \hline
         Tensión & $e_V = 0.0000$ & Tensión entre $0.9957$ y $1.0001$ p.u. & Ambas fuentes \\
         \hline
-        Límite físico & No aplica & Capacidad firme de $13.000\text{ kW}$ con desbalance de $-1.980\text{ kW}$ & Telemetría \\
+        Límite físico & No aplica & Capacidad firme de $13\,000\text{ kW}$ con desbalance de $-1.980\text{ kW}$ & Telemetría \\
         \hline
         Excedente de generación & No evaluado & Absorción y recorte implementados; corrida en trabajo futuro & Trabajo futuro \\
         \hline
@@ -411,7 +411,7 @@ El cruce deja seis hallazgos:
     \item El esquema de consenso en tiempo fijo aprobó los ocho criterios del benchmark con CFL de $0.84$ y $\tau_{crit}$ de $96.3\text{ ms}$, y fue el único, junto con el FTS publicado, en hacerlo sin ceder reparto ni margen numérico.
     \item El FxTS asentó en $13.00\text{ s}$, un factor de $4.04$ por debajo de la cota de Lyapunov de $52.54\text{ s}$ y $1.65$ veces más rápido que el FTS publicado, lo que confirma que la cota es un peor caso global y no una predicción de operación.
     \item El reparto proporcional se sostuvo en ambos niveles: dispersión nula de los índices en T1 y ratio de $30.74$ por ciento idéntico en los tres inversores del banco, desde $t = 10.5\text{ s}$ hasta el final del ensayo.
-    \item La caída a $59.0414\text{ Hz}$ en la fase de sobrecarga se explica por el desbalance instantáneo de $1.980\text{ kW}$ que abre la rampa de demanda, con el pico coincidente en $12.9929\text{ kW}$ frente a una capacidad firme de $13.000\text{ kW}$, y no por una falla del lazo, y la predicción de la ecuación de oscilación \eqref{eq:res_swing_pred}, $59.010\text{ Hz}$, reprodujo el fenómeno dentro del error atribuible al filtrado de medición.
+    \item La caída a $59.0414\text{ Hz}$ en la fase de sobrecarga se explica por el desbalance instantáneo de $1.980\text{ kW}$ que abre la rampa de demanda, con el pico coincidente en $12.9929\text{ kW}$ frente a una capacidad firme de $13\,000\text{ kW}$, y no por una falla del lazo, y la predicción de la ecuación de oscilación \eqref{eq:res_swing_pred}, $59.010\text{ Hz}$, reprodujo el fenómeno dentro del error atribuible al filtrado de medición.
     \item La tensión nodal permaneció dentro del intervalo $[0.9957, 1.0001]\text{ p.u.}$ en las ocho barras, con perfil monótono decreciente del nodo 1 al 8, dentro de las tolerancias de IEEE 1547 y NTC 1340, sin que la sobrecarga activa comprometiera el perfil de magnitud.
     \item El retenedor de frontera no mejora el acoplamiento en este banco: el ZOH resultó el más preciso y el FOH multiplicó por $5.12$ su error RMS, de modo que la extrapolación se descarta como opción por defecto en la arquitectura de co-simulación.
 \end{itemize}
