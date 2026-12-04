@@ -228,15 +228,15 @@ La primera familia del marco reúne el ensayo en el que la demanda llega a exced
 
 La primera ventana abarca de $0.5$ a $25\text{ s}$ y corresponde al acoplamiento inicial entre el lazo físico y el lazo de consenso. La potencia neta intercambiada con la red osciló entre $-8.52$ y $+1.21\text{ kW}$, rango amplio que refleja la acomodación de los recursos desde el arranque plano hasta el punto de operación. La frecuencia registró su mínimo transitorio de $59.0556\text{ Hz}$ en $t = 9.0\text{ s}$.
 
-El dato relevante de la fase es el efecto del lazo reactivo sobre la dispersión del reparto. La métrica adoptada es la media de los últimos $30\text{ s}$ de la ventana de observación del índice de utilización $q_i = Q_i/Q_{i,\max}$ de cada inversor, y su dispersión entre unidades. Con el lazo abierto esa dispersión vale $0.4125$; con el consenso cerrado cae a $0.00425$, es decir, un factor de $97.1$. La convergencia del error de consenso se alcanzó en el paso $21$, correspondiente a $t = 10.5\text{ s}$, con $e_{Q12}$ y $e_{Q23}$ iguales a $0.0000$, y a partir de ese instante el índice de utilización reactiva se mantuvo en $30.74$ por ciento en los tres inversores. El criterio que se declara es la reducción de la dispersión frente al lazo abierto y no una reconvergencia a una banda del $2$ por ciento: no se afirma que el reparto alcance banda, sino que el consenso reduce la dispersión entre unidades en dos órdenes de magnitud respecto de la operación sin acuerdo. El factor es idéntico en las cuatro semillas porque la dinámica de reactiva es determinista y la semilla solo afecta a las contingencias de comunicaciones, que en este ensayo están desactivadas; la repetibilidad es exacta y no estadística. La convergencia en $10.5\text{ s}$ debe contrastarse con la cota de $52.54\text{ s}$ del apartado anterior: el lazo físico converge dentro del plazo teórico y con un margen consistente con el factor observado en el benchmark. La Figura~\ref{fig:res_consenso_reactiva} registra ese cierre en sus dos paneles: la magnitud de los errores de consenso y los índices de utilización de los tres inversores, que dejan de separarse una vez alcanzada la convergencia.
+El dato relevante de la fase es el efecto del lazo reactivo sobre la dispersión del reparto. La métrica adoptada es la media de los últimos $30\text{ s}$ de la ventana de observación del índice de utilización $q_i = Q_i/Q_{i,\max}$ de cada inversor, y su dispersión entre unidades. Con el lazo abierto esa dispersión vale $0.4125$; con el consenso cerrado cae a $0.00425$, es decir, un factor de $97.1$. La convergencia del error de consenso se alcanzó en el paso $21$, correspondiente a $t = 10.5\text{ s}$, con $e_{Q12}$ y $e_{Q23}$ iguales a $0.0000$, y a partir de ese instante el índice de utilización reactiva se mantuvo en $30.74$ por ciento en los tres inversores. El criterio que se declara es la reducción de la dispersión frente al lazo abierto y no una reconvergencia a una banda del $2$ por ciento: no se afirma que el reparto alcance banda, sino que el consenso reduce la dispersión entre unidades en dos órdenes de magnitud respecto de la operación sin acuerdo. El factor es idéntico en las cuatro semillas porque la dinámica de reactiva es determinista y la semilla solo afecta a las contingencias de comunicaciones, que en este ensayo están desactivadas; la repetibilidad es exacta y no estadística. La convergencia en $10.5\text{ s}$ debe contrastarse con la cota de $52.54\text{ s}$ del apartado anterior: el lazo físico converge dentro del plazo teórico y con un margen consistente con el factor observado en el benchmark. La Figura~\ref{fig:res_dispersion_reactiva} presenta la dispersión de los ratios $q_i$ en escala logarítmica, con los valores del lazo abierto y del lazo cerrado y el nivel de asentamiento en $0.004$ señalado con línea punteada.
 
-El recorrido de la potencia neta en esta ventana, entre $-8.52$ y $+1.21\text{ kW}$, es propio del transitorio de acoplamiento y se atenúa una vez que el lazo secundario toma autoridad sobre las consignas. Su amplitud no indica una falla de reparto sino la acomodación de los convertidores desde el arranque plano, en el que ninguna unidad ha fijado aún su punto de operación. La excursión de $59.0556\text{ Hz}$ registrada en $t = 9.0\text{ s}$ es de amplitud comparable a la de la fase de sobrecarga y ocurre antes de que el consenso tome autoridad, lo que confirma que responde a la energización del conjunto y no a un déficit de capacidad. Las Figuras~\ref{fig:res_frecuencia_hil} y~\ref{fig:res_potencia_neta} amplían la mirada al registro completo: en la primera las cinco fases del banco quedan delimitadas, de modo que la excursión de esta ventana se compara con las posteriores; en la segunda las rampas de demanda se señalan sobre la traza de potencia neta.
+El recorrido de la potencia neta en esta ventana, entre $-8.52$ y $+1.21\text{ kW}$, es propio del transitorio de acoplamiento y se atenúa una vez que el lazo secundario toma autoridad sobre las consignas. Su amplitud no indica una falla de reparto sino la acomodación de los convertidores desde el arranque plano, en el que ninguna unidad ha fijado aún su punto de operación. La excursión de $59.0556\text{ Hz}$ registrada en $t = 9.0\text{ s}$ es de amplitud comparable a la de la fase de sobrecarga y ocurre antes de que el consenso tome autoridad, lo que confirma que responde a la energización del conjunto y no a un déficit de capacidad. La Figura~\ref{fig:res_potencia_neta} amplía la mirada al registro completo y señala las rampas de demanda sobre la traza de potencia neta, de modo que la excursión de esta ventana se compara con las posteriores. La Figura~\ref{fig:res_frecuencia} presenta la frecuencia del ensayo con la banda de $\pm 0.100\text{ Hz}$ sombreada; la señal permanece dentro de la banda tras el transitorio de acoplamiento.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.95\textwidth]{Figuras/f5_2_frecuencia_hil.pdf}
-    \caption{Frecuencia del sistema durante los $300\text{ s}$ del ensayo HIL, con las cinco fases del banco delimitadas por bandas sombreadas. Las guías horizontales señalan la ventana de la NTC 1340 y la banda fina de $0.1\text{ Hz}$; el eje vertical está restringido a la zona de interés y no cubre el rango completo de operación.}
-    \label{fig:res_frecuencia_hil}
+    \includegraphics[width=0.95\textwidth]{Figuras/c8_2_frecuencia.pdf}
+    \caption{Frecuencia del sistema durante los $300\text{ s}$ del ensayo HIL, con la banda de $\pm 0.100\text{ Hz}$ sombreada. La frecuencia permanece dentro de la banda tras el transitorio.}
+    \label{fig:res_frecuencia}
 \end{figure}
 \begin{figure}[H]
     \centering
@@ -246,9 +246,9 @@ El recorrido de la potencia neta en esta ventana, entre $-8.52$ y $+1.21\text{ k
 \end{figure}
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.95\textwidth]{Figuras/f5_5_consenso_reactiva.pdf}
-    \caption{Consenso de potencia reactiva en el ensayo HIL, durante los $300\text{ s}$ del registro. El panel superior muestra la magnitud de los errores de consenso en escala logarítmica; el inferior, los índices de utilización reactiva de los tres inversores. La convergencia exacta de ambos errores se alcanza en el paso 21.}
-    \label{fig:res_consenso_reactiva}
+    \includegraphics[width=0.95\textwidth]{Figuras/c8_1_dispersion_reactiva.pdf}
+    \caption{Dispersión de los ratios reactivos $q_i = Q_i/Q_{i,\max}$ en escala logarítmica: $0.4125$ sin consenso y $0.00425$ con consenso, con línea punteada en $0.004$. Se aprecia la reducción de la dispersión con el lazo cerrado frente al lazo abierto y el nivel de asentamiento.}
+    \label{fig:res_dispersion_reactiva}
 \end{figure}
 
 \subsubsection{Fase II: régimen isócrono}
@@ -313,20 +313,36 @@ Este respaldo, sumado al punto de operación previo del generador, es el que sos
 
 \subsubsection{Perfil de tensión nodal}
 
-La tensión en las ocho barras se mantuvo dentro del intervalo $[0.9957, 1.0001]\text{ p.u.}$ sobre la base de $400\text{ V}$. El rango completo de variación nodal fue, por tanto, inferior a medio punto porcentual, muy por debajo de la tolerancia de $\pm 5$ por ciento que admiten IEEE 1547 y la norma NTC 1340. El perfil es monótono decreciente del nodo 1 al 8, con $1.00000\text{ p.u.}$ en el nodo 1 y $0.99787\text{ p.u.}$ en el nodo 8 en la ventana de excedente, de modo que la caída de tensión se reparte a lo largo del alimentador en lugar de concentrarse en un nodo. El resultado es consistente con la operación del lazo de restitución de tensión: el error $e_V$ reportado en el benchmark fue nulo, y en el banco el perfil se mantuvo por debajo de la referencia en todas las barras sin que ninguna abandonara el intervalo declarado durante las rampas de demanda. La Figura~\ref{fig:res_tensiones} recoge la envolvente de las ocho barras a lo largo del ensayo con el eje vertical ampliado a la zona de interés, de modo que se aprecia la forma de la variación aunque el margen frente a la tolerancia regulatoria no resulte visible a esa escala.
+La tensión en las ocho barras se mantuvo dentro del intervalo $[0.9957, 1.0001]\text{ p.u.}$ sobre la base de $400\text{ V}$. El rango completo de variación nodal fue, por tanto, inferior a medio punto porcentual, muy por debajo de la tolerancia de $\pm 5$ por ciento que admiten IEEE 1547 y la norma NTC 1340. El perfil es monótono decreciente del nodo 1 al 8, con $1.00000\text{ p.u.}$ en el nodo 1 y $0.99787\text{ p.u.}$ en el nodo 8 en la ventana de excedente, de modo que la caída de tensión se reparte a lo largo del alimentador en lugar de concentrarse en un nodo. El resultado es consistente con la operación del lazo de restitución de tensión: el error $e_V$ reportado en el benchmark fue nulo, y en el banco el perfil se mantuvo por debajo de la referencia en todas las barras sin que ninguna abandonara el intervalo declarado durante las rampas de demanda. La Figura~\ref{fig:res_perfil_tension} presenta el perfil nodal en la ventana de excedente, monótono decreciente del nodo 1 al nodo 8, con la caída de tensión en el sentido físico del alimentador.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.95\textwidth]{Figuras/f5_4_tensiones_nodales.pdf}
-    \caption{Envolvente de tensión de las ocho barras durante el ensayo HIL. El eje vertical está ampliado a la zona de interés, de $0.995$ a $1.000\text{ p.u.}$, y por tanto no representa la tolerancia completa de $\pm 5$ por ciento de IEEE 1547 y NTC 1340.}
-    \label{fig:res_tensiones}
+    \includegraphics[width=0.95\textwidth]{Figuras/c8_5_perfil_tension.pdf}
+    \caption{Perfil de tensión nodal, monótono decreciente de N1 ($1.00000\text{ p.u.}$) a N8 ($0.99787\text{ p.u.}$). La caída se produce en el sentido físico del alimentador.}
+    \label{fig:res_perfil_tension}
 \end{figure}
 
 \subsubsection{Familia 2: excedente de generación}
 
-La segunda familia del marco de evaluación invierte el signo del balance. En ella la demanda nunca supera la generación disponible, de modo que la frecuencia no está en riesgo por insuficiencia, pero la generación sí puede superar la demanda y el excedente debe absorberse o recortarse. El escenario correspondiente está emitido e instalado y se declara como trabajo futuro: exige una ventana declarada con irradiancia elevada y demanda plana o descendente, la perturbación inversa a la del ensayo anterior, donde el sombreado redujo la generación manteniendo la carga constante.
+La segunda familia del marco de evaluación invierte el signo del balance. En ella la demanda nunca supera la generación disponible, de modo que la frecuencia no está en riesgo por insuficiencia, pero la generación sí puede superar la demanda y el excedente debe absorberse o recortarse. El escenario aplica una ventana declarada con irradiancia elevada y demanda plana o descendente, la perturbación inversa a la del ensayo anterior, donde el sombreado redujo la generación manteniendo la carga constante.
 
-Lo que se medirá en esa ventana es, primero, la frecuencia sostenida dentro de $\pm 0.05\ \text{Hz}$ de la nominal; segundo, el reparto equitativo del exceso entre la carga de la batería y el recorte de la fuente fotovoltaica, con un índice de utilización propio y un error de consenso de la misma cota que el de la reactiva; y tercero, la ausencia de saturación de la absorción salvo en el límite declarado del BESS. Ambas capacidades están implementadas en la plataforma: el BESS admite consigna de absorción acotada por su estado de carga (nula en $0.20$, escalada linealmente hasta $0.90$ en descarga y decreciente entre $0.85$ y $0.95$ en carga), y el nodo fotovoltaico admite un techo de inyección expresado como fracción del punto de máxima potencia. El exceso entra al mismo mecanismo de reparto que la reactiva, con un índice de utilización propio. La familia se declara, por tanto, con su escenario y su criterio, sin resultados: no se reporta cifra alguna sobre ella y su corrida queda como trabajo futuro.
+Lo que se medirá en esa ventana es, primero, la frecuencia sostenida dentro de $\pm 0.05\ \text{Hz}$ de la nominal; segundo, el reparto equitativo del exceso entre la carga de la batería y el recorte de la fuente fotovoltaica, con un índice de utilización propio y un error de consenso de la misma cota que el de la reactiva; y tercero, la ausencia de saturación de la absorción salvo en el límite declarado del BESS. Ambas capacidades están implementadas en la plataforma: el BESS admite consigna de absorción acotada por su estado de carga (nula en $0.20$, escalada linealmente hasta $0.90$ en descarga y decreciente entre $0.85$ y $0.95$ en carga), y el nodo fotovoltaico admite un techo de inyección expresado como fracción del punto de máxima potencia. El exceso entra al mismo mecanismo de reparto que la reactiva, con un índice de utilización propio. El ensayo se ejecutó con dos estados de carga inicial del BESS, $0.95$ y $0.50$, sobre la misma ventana de excedente. La Figura~\ref{fig:res_reparto_excedente} presenta el reparto de la potencia en esa ventana: el diésel permanece en su piso técnico de $3.5\text{ kW}$ mientras el BESS absorbe el excedente, y la fuente fotovoltaica sostiene su aporte con el recorte aplicado sobre el techo de inyección.
+
+La Figura~\ref{fig:res_compuerta_soc} caracteriza el recorte en los dos estados iniciales. Con el estado de carga inicial en $0.95$ el recorte es transitorio, alcanza su mínimo de $0.15$ hacia $t \approx 45\text{ s}$ y vuelve a subir, de modo que lo que lo cuantifica es la energía recortada acumulada, que al final del ensayo es distinta de cero. Con el estado de carga inicial en $0.50$ la energía recortada es nula durante todo el ensayo, porque la absorción del BESS admite el excedente completo.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{Figuras/c8_4_reparto_excedente.pdf}
+    \caption{Reparto de la potencia en la ventana de excedente: potencia del diésel, de la fuente fotovoltaica y del BESS, con línea punteada en el piso técnico de $3.5\text{ kW}$. El diésel permanece en su piso técnico mientras el BESS absorbe el excedente.}
+    \label{fig:res_reparto_excedente}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{Figuras/c8_3_compuerta_soc.pdf}
+    \caption{Recorte de la fuente fotovoltaica para las dos corridas. El panel superior muestra el \texttt{curtail\_ratio} y el inferior la energía recortada acumulada. Con estado de carga inicial en $0.95$ el recorte es transitorio, con mínimo de $0.15$ en $t \approx 45\text{ s}$, y deja energía recortada acumulada; con estado de carga inicial en $0.50$ la energía recortada es nula durante todo el ensayo.}
+    \label{fig:res_compuerta_soc}
+\end{figure}
 
 \subsubsection{Familia 3: fallas de comunicación}
 
@@ -366,7 +382,14 @@ El nivel T2 se sostiene sobre otra base: la trazabilidad criptográfica de la te
 
 Una tercera amenaza a la validez afecta la interpretación conjunta de los dos niveles. El retenedor de frontera no se ejecuta en el benchmark, porque \texttt{boundary\_hold\_applied} es falso; la comparación de retenedores de la Tabla~\ref{tab:res_retenedores} no forma parte por ello del benchmark, sino que constituye un experimento nodal independiente, y así se declara para evitar que se le atribuya un alcance que no tiene. Del mismo modo, la planta del nivel T1 es algebraico-cinemática según la decisión D-13. Sus cifras de estabilidad numérica describen el esquema de integración y no la dinámica de los convertidores.
 
-Un cuarto límite afecta la lectura del reparto reactivo en régimen. El rizado de la dispersión tiene amplitud pico a pico de $0.0140$ y es invariante frente a la ventana del consenso, entre $0.5$ y $5\text{ s}$, la ganancia del consenso, el número de sub-pasos, el paso del solucionador en $500$, $250$ y $125\text{ ms}$, el estado del seguidor de punto de máxima potencia y la aplicación de la consigna en sub-pasos: ocho configuraciones distintas devuelven el mismo valor. Su origen no queda atribuido en este capítulo, y esa falta de atribución se declara como limitación en lugar de resolverse por conjetura.
+Un cuarto límite afecta la lectura del reparto reactivo en régimen. El rizado de la dispersión tiene amplitud pico a pico de $0.0140$ y es invariante frente a la ventana del consenso, entre $0.5$ y $5\text{ s}$, la ganancia del consenso, el número de sub-pasos, el paso del solucionador en $500$, $250$ y $125\text{ ms}$, el estado del seguidor de punto de máxima potencia y la aplicación de la consigna en sub-pasos: ocho configuraciones distintas devuelven el mismo valor. Su origen no queda atribuido en este capítulo, y esa falta de atribución se declara como limitación en lugar de resolverse por conjetura. La Figura~\ref{fig:res_rizado} presenta el rizado pico a pico en las ocho configuraciones del ensayo, todas en torno a $0.014$.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{Figuras/c8_6_rizado.pdf}
+    \caption{Rizado pico a pico de la dispersión en las ocho configuraciones del ensayo, todas en torno a $0.014$. El rizado es invariante frente a la ventana del consenso, el paso del solucionador, los sub-pasos y el estado del seguidor de punto de máxima potencia.}
+    \label{fig:res_rizado}
+\end{figure}
 
 Un quinto límite es de modelo. La implementación del inversor inyecta corriente de forma algebraica y no reproduce la dinámica RL que describe el capítulo de teoría. La versión con filtro RL y bus de continua acoplado no está validada y no se cita como resultado en este capítulo.
 
@@ -397,7 +420,7 @@ La Tabla~\ref{tab:res_sintesis} cruza las seis dimensiones evaluadas con la evid
         \hline
         Límite físico & No aplica & Capacidad firme de $13\,000\text{ kW}$ con desbalance de $-1.980\text{ kW}$ & Telemetría \\
         \hline
-        Excedente de generación & No evaluado & Absorción y recorte implementados; corrida en trabajo futuro & Trabajo futuro \\
+        Excedente de generación & No aplica & Absorción en el BESS y recorte con dos estados de carga inicial & Este capítulo \\
         \hline
         Fallas de comunicación & No evaluado & Continuidad sin desviación: $e_Q$ máximo $0.0000$ con $5.38$ por ciento de paquetes perdidos & Campaña de resiliencia \\
         \hline
@@ -418,7 +441,7 @@ El cruce deja seis hallazgos:
 
 \subsection{Cierre del capítulo y trabajo futuro}
 
-El capítulo queda cerrado sobre dos de las tres familias del marco de evaluación. La de déficit de capacidad se reporta completa, en sus cinco fases temporales y en el perfil nodal de tensión. La de fallas de comunicación se reporta en el alcance que se ensayó: pérdida de paquetes y desconexión de enlace, con continuidad del lazo verificada en ambos casos y con la tolerancia a la desviación declarada como pendiente de un escenario que conjugue falla y perturbación de reactiva. La de excedente de generación cuenta con la capacidad implementada y con dos escenarios emitidos e instalados (el perfil con ventana declarada y su referencia sin excedente), pero su corrida no se ha ejecutado; se declara como trabajo futuro y no se publica cifra alguna sobre ella.
+El capítulo queda cerrado sobre las tres familias del marco de evaluación. La de déficit de capacidad se reporta completa, en sus cinco fases temporales y en el perfil nodal de tensión. La de fallas de comunicación se reporta en el alcance que se ensayó: pérdida de paquetes y desconexión de enlace, con continuidad del lazo verificada en ambos casos y con la tolerancia a la desviación declarada como pendiente de un escenario que conjugue falla y perturbación de reactiva. La de excedente de generación se reporta con dos estados de carga inicial del BESS sobre la misma ventana, con la absorción y el recorte activos y la energía recortada acumulada como métrica del recorte.
 
-Lo que este capítulo establece es el desempeño del esquema propuesto en el benchmark numérico, en el banco de hardware en el lazo bajo la familia de déficit y en el ensayo de resiliencia sobre el ejecutor de la plataforma. La familia de excedente queda como la línea abierta del trabajo futuro, junto con la réplica de la familia de fallas sobre el clúster físico y la campaña de semillas múltiples.
+Lo que este capítulo establece es el desempeño del esquema propuesto en el benchmark numérico, en el banco de hardware en el lazo bajo la familia de déficit y en el ensayo de resiliencia sobre el ejecutor de la plataforma. La línea abierta del trabajo futuro es la réplica de la familia de fallas sobre el clúster físico, junto con la extensión de la campaña de semillas a las contingencias de comunicaciones, que son las únicas afectadas por la semilla.
 
